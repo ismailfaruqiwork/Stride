@@ -1,0 +1,16 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+.env
+.env.local
+dist/
+build/
+out/
+coverage/
+.vscode/
+.idea/
+*.log
+.cache/
+/.parcel-cache/
+/.rollup.cache/
+test-results/

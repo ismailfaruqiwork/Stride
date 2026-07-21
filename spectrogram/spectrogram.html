@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Birds Spectrogram Tutorial</title> <!-- EDIT title -->
+    <!-- Babylon.js -->	
+    <style>
+        html, body {
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+ 
+        #renderCanvas {
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
+	<script src="https://preview.babylonjs.com/babylon.js"></script>
+	<script src="https://preview.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+	<script src="https://code.jquery.com/pep/0.4.3/pep.js"></script>
+</head>
+<body>
+    <canvas id="renderCanvas"></canvas>
+    <script>
+        if (!BABYLON.Engine.isSupported()) {
+            $("body").html('<div id="webglmessage"><h1>Sorry, your Browser does no implement WebGL</h1></div>');
+        }
+        else {
+            var canvas = document.getElementById("renderCanvas");
+            var engine = new BABYLON.Engine(canvas, true);
+ 
+            var createScene = function () {
+                var scene = new BABYLON.Scene(engine);
+ 				
+				// Light
+				var light = new BABYLON.HemisphericLight("HemiLight", new BABYLON.Vector3(0, 1, 0), scene);
+				light.intensity = 1.0;
+				 
+                //ArcRotateCamera Camera
+                var camera = new BABYLON.ArcRotateCamera("Camera", -1.57079633, 1.0, 500, new BABYLON.Vector3.Zero(), scene);
+                camera.lowerBetaLimit = -(Math.PI / 2) * 0.999;
+                camera.upperBetaLimit = (Math.PI / 2) * 0.9999;
+                camera.lowerRadiusLimit = 5;
+                camera.upperRadiusLimit = 1000;
+                scene.activeCamera = camera;
+                scene.activeCamera.attachControl(canvas);
+				
+                // Ground EDIT to suit color and monochrome images
+				var image = 'color.png';
+                var heightmap = 'mono.png';                
+                var groundMaterial = new BABYLON.StandardMaterial("ground", scene);
+                groundMaterial.diffuseTexture = new BABYLON.Texture(image, scene);
+				groundMaterial.specularColor = new BABYLON.Color3(0, 0, 0);				
+                var ground = BABYLON.Mesh.CreateGroundFromHeightMap("ground", heightmap, 500, 264, 1000, 40, -40, scene, false);
+                ground.material = groundMaterial;
+ 					
+				// Sounds EDIT to suit MP3 filename
+				varmusic = new BABYLON.Sound("Birds", "audio.mp3", scene, null, { loop: true, autoplay: true });
+ 
+                return scene;
+            }
+ 
+            var scene = createScene();
+ 
+            engine.runRenderLoop(function () {
+                scene.render();
+            });
+ 
+            // Resize
+            window.addEventListener("resize", function () {
+                engine.resize();
+            });
+        }
+    </script>
+</body>
+</html>

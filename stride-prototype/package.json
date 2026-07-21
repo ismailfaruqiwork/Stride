@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "fft.js": "^4.0.4"
+  }
+}

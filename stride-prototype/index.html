@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marine Acoustic Analytics Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="window-header">
+      <div class="window-title">
+        <strong>Marine Acoustic Analytics Workbench</strong>
+        <span class="subtitle">Pangkor–Lumut Monitoring Session</span>
+      </div>
+      <div class="window-status">
+        <span class="badge ok">Acquisition Online</span>
+        <span class="badge info">OpenSoundscape Ready</span>
+        <span class="badge warn">Review Queue: 12</span>
+      </div>
+    </header>
+
+    <nav class="menu-bar">
+      <button>File</button>
+      <button>Settings</button>
+      <button>Display</button>
+      <button>Spectrogram</button>
+      <button>Click Detection</button>
+      <button>Map</button>
+      <button>Help</button>
+    </nav>
+
+    <section class="session-toolbar">
+      <div class="session-time">
+        <strong>08 March 2026, 08:41:11 MYT</strong>
+      </div>
+
+      <div class="transport-controls">
+        <button id="playBtn">▶</button>
+        <button>❚❚</button>
+        <button>■</button>
+      </div>
+
+      <div class="toolbar-fields">
+        <label>
+          Mission
+          <input type="text" value="Pangkor-Lumut Coastal Monitoring" />
+        </label>
+        <label>
+          View
+          <select>
+            <option>Overview</option>
+            <option>Spectrogram Review</option>
+            <option>Click Analytics</option>
+            <option>Deployment Map</option>
+          </select>
+        </label>
+        <label>
+          Window
+          <select>
+            <option>60 sec</option>
+            <option>5 min</option>
+            <option>30 min</option>
+            <option>1 hour</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="left-controls panel">
+        <div class="panel-title">Acquisition Controls</div>
+
+        <div class="control-group">
+          <label>Sound Output</label>
+          <select>
+            <option>Sound Card Playback</option>
+            <option>High Pass Filter Off</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Speed x 1</label>
+          <input type="range" min="1" max="10" value="1" />
+        </div>
+
+        <div class="control-group">
+          <label>Gain 0 dB</label>
+          <input type="range" min="-10" max="10" value="0" />
+        </div>
+
+        <div class="control-group">
+          <label>Whistle / Moan Detector</label>
+          <div class="mini-grid">
+            <div>
+              <span>Counts in 1 min</span>
+              <input type="text" value="48" />
+            </div>
+            <div>
+              <span>Singles</span>
+              <input type="text" value="15" />
+            </div>
+            <div>
+              <span>Events</span>
+              <input type="text" value="08" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Click Detector</label>
+          <div class="mini-grid">
+            <div>
+              <span>Total clicks</span>
+              <input type="text" value="254" />
+            </div>
+            <div>
+              <span>Tracked events</span>
+              <input type="text" value="33" />
+            </div>
+            <div>
+              <span>Bearing tracks</span>
+              <input type="text" value="11" />
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-area">
+        <div class="top-tabs panel">
+          <div class="tab-header">
+            <button class="tab-btn active" data-tab="overviewTab">Overview</button>
+            <button class="tab-btn" data-tab="mapTab">Deployments</button>
+            <button class="tab-btn" data-tab="effortTab">Detection Effort</button>
+            <button class="tab-btn" data-tab="detectionTab">Detections</button>
+            <button class="tab-btn" data-tab="settingsTab">Settings</button>
+          </div>
+
+          <div class="tab-content">
+            <div id="overviewTab" class="tab-panel active">
+              <div class="summary-grid">
+                <section class="panel compact">
+                  <div class="panel-title">Data Summary</div>
+                  <table class="summary-table">
+                    <tr><td>Database</td><td>pangkor_lumut_session_01.sqlite3</td></tr>
+                    <tr><td>Data Start</td><td>08 Mar 2026 08:00:00</td></tr>
+                    <tr><td>Data End</td><td>08 Mar 2026 23:59:59</td></tr>
+                    <tr><td>Cursor</td><td>08:41:11.280 MYT</td></tr>
+                    <tr><td>Binary Store</td><td>06 hydrophone streams</td></tr>
+                    <tr><td>Selected Event</td><td>Unknown broadband anomaly</td></tr>
+                  </table>
+                </section>
+
+                <section class="panel compact">
+                  <div class="panel-title">Scales</div>
+                  <div class="scale-box">
+                    <label>Horizontal</label>
+                    <input type="range" min="1" max="10" value="4" />
+                    <span>2.0 pix/hour</span>
+                  </div>
+                  <div class="scale-box">
+                    <label>Vertical</label>
+                    <select>
+                      <option>per Hour</option>
+                      <option>per Minute</option>
+                    </select>
+                  </div>
+                  <label class="checkbox-row">
+                    <input type="checkbox" checked />
+                    Log Scale
+                  </label>
+                </section>
+
+                <section class="panel compact">
+                  <div class="panel-title">AI Status</div>
+                  <ul class="status-list">
+                    <li><span>OpenSoundscape</span><strong class="ok-text">Running</strong></li>
+                    <li><span>YOLO Event Detector</span><strong class="ok-text">Running</strong></li>
+                    <li><span>LLM Explanation</span><strong class="ok-text">Ready</strong></li>
+                    <li><span>Localization Engine</span><strong class="warn-text">Syncing</strong></li>
+                  </ul>
+                </section>
+              </div>
+
+              <div class="map-panel panel">
+                <div class="panel-title with-tools">
+                  <span>Deployment and Monitoring Map</span>
+                  <div class="inline-tools">
+                    <button>Refresh</button>
+                    <button>Download Raw Data</button>
+                  </div>
+                </div>
+                <div class="map-frame">
+                  <iframe
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=4.2455,100.6158&z=11&output=embed">
+                  </iframe>
+                </div>
+                <div class="timeline-strip">
+                  <div class="timeline-track">
+                    <div class="timeline-marker" style="left: 62%;"></div>
+                  </div>
+                  <div class="timeline-labels">
+                    <span>08:00</span>
+                    <span>08:10</span>
+                    <span>08:20</span>
+                    <span>08:30</span>
+                    <span>08:40</span>
+                    <span>08:50</span>
+                    <span>09:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detector-stack panel">
+                <div class="panel-title with-tools">
+                  <span>Long Window Analytics</span>
+                  <div class="inline-tools">
+                    <button class="btn-maximize" aria-pressed="false" title="Expand analytics">⤢</button>
+                  </div>
+                </div>
+
+                <div class="detector-row">
+                  <div class="detector-label">Whistle and Moan Detector - Contours</div>
+                  <div class="detector-plot plot-contours"></div>
+                </div>
+
+                <div class="detector-row">
+                  <div class="detector-label">Long Term Spectral Average</div>
+                  <div class="detector-plot plot-ltsa"></div>
+                </div>
+
+                <div class="detector-row">
+                  <div class="detector-label">Noise Band Monitor</div>
+                  <div class="detector-plot plot-noise"></div>
+                </div>
+
+                <div class="detector-row">
+                  <div class="detector-label">Low Frequency Contours</div>
+                  <div class="detector-plot plot-lowfreq"></div>
+                </div>
+
+                <div class="detector-row">
+                  <div class="detector-label">SoundTrap Click Detector - Clicks</div>
+                  <div class="detector-plot plot-clicks"></div>
+                </div>
+              </div>
+
+              <div class="bottom-table panel">
+                <div class="panel-title">Recent Event Table</div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Sensor</th>
+                        <th>Class</th>
+                        <th>Timestamp</th>
+                        <th>Bearing</th>
+                        <th>Confidence</th>
+                        <th>Status</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>EVT-001</td>
+                        <td>P-03</td>
+                        <td>Container Vessel</td>
+                        <td>08:41:11</td>
+                        <td>114°</td>
+                        <td>0.94</td>
+                        <td>Validated</td>
+                        <td>4.2457</td>
+                        <td>100.6154</td>
+                      </tr>
+                      <tr>
+                        <td>EVT-002</td>
+                        <td>P-04</td>
+                        <td>Tug Maneuver</td>
+                        <td>08:39:55</td>
+                        <td>121°</td>
+                        <td>0.86</td>
+                        <td>Validated</td>
+                        <td>4.2391</td>
+                        <td>100.6188</td>
+                      </tr>
+                      <tr>
+                        <td>EVT-003</td>
+                        <td>P-04</td>
+                        <td>Unknown Broadband</td>
+                        <td>08:37:21</td>
+                        <td>126°</td>
+                        <td>0.81</td>
+                        <td>Review</td>
+                        <td>4.2398</td>
+                        <td>100.6206</td>
+                      </tr>
+                      <tr>
+                        <td>EVT-004</td>
+                        <td>P-01</td>
+                        <td>Fast Click Train</td>
+                        <td>08:31:08</td>
+                        <td>88°</td>
+                        <td>0.78</td>
+                        <td>Review</td>
+                        <td>4.2520</td>
+                        <td>100.6025</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="mapTab" class="tab-panel">
+              <div class="placeholder-panel">Deployment-focused view will be expanded in Batch 2.</div>
+            </div>
+
+            <div id="effortTab" class="tab-panel">
+              <div class="placeholder-panel">Detection effort analytics will be expanded in Batch 2.</div>
+            </div>
+
+            <div id="detectionTab" class="tab-panel">
+              <div class="placeholder-panel">Detection clustering and track overlays will be expanded in Batch 3.</div>
+            </div>
+
+            <div id="settingsTab" class="tab-panel">
+              <div class="placeholder-panel">Configuration workspace will be expanded in Batch 3.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

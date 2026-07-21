@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciChart WAV Spectrogram Review</title>
+  <link rel="stylesheet" href="spectrogram2.css" />
+
+  <!-- SciChart CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/scichart/index.min.js"
+    crossorigin="anonymous"
+  ></script>
+</head>
+<body>
+  <div class="spec2-app">
+    <header class="spec2-header">
+      <div class="spec2-title">
+        <strong>SciChart WAV Spectrogram Review</strong>
+        <span>Dynamic analytical review workspace for ship / anomaly audio inspection</span>
+      </div>
+
+      <div class="spec2-header-tools">
+        <a class="nav-link" href="index.html">← Back to Overview</a>
+        <span class="badge ok">SciChart</span>
+        <span class="badge info">Light Theme</span>
+        <span class="badge warn">Annotation Workflow</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-group wide">
+        <label for="wavFileInput">WAV File</label>
+        <input id="wavFileInput" type="file" accept=".wav,audio/wav" />
+      </div>
+
+      <div class="toolbar-group">
+        <label for="channelSelect">Channel</label>
+        <select id="channelSelect" disabled>
+          <option value="0">Channel 1</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label for="fftSizeSelect">FFT Size</label>
+        <select id="fftSizeSelect">
+          <option value="512">512</option>
+          <option value="1024" selected>1024</option>
+          <option value="2048">2048</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label for="hopSelect">Hop Size</label>
+        <select id="hopSelect">
+          <option value="128">128</option>
+          <option value="256" selected>256</option>
+          <option value="512">512</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label for="maxFreqSelect">Max Freq</label>
+        <select id="maxFreqSelect">
+          <option value="12">12 kHz</option>
+          <option value="24" selected>24 kHz</option>
+          <option value="48">48 kHz</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label for="colorMapSelect">Color Map</label>
+        <select id="colorMapSelect">
+          <option value="inferno" selected>Inferno-like</option>
+          <option value="viridis">Viridis-like</option>
+          <option value="greys">Greys</option>
+        </select>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="renderBtn" disabled>Render</button>
+        <button id="addBoxBtn">Add Annotation Box</button>
+        <button id="clearBoxesBtn">Clear Boxes</button>
+      </div>
+    </section>
+
+    <section class="progress-panel panel">
+      <div class="panel-title">Processing Status</div>
+      <div class="progress-row">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressText" class="progress-text">Idle</div>
+      </div>
+    </section>
+
+    <main class="content-grid">
+      <section class="left-column">
+        <div class="panel">
+          <div class="panel-title">Waveform</div>
+          <div id="waveformRoot" class="scichart-host host-medium"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Spectrogram</div>
+          <div id="spectrogramRoot" class="scichart-host host-large"></div>
+        </div>
+
+        <div class="two-up-grid">
+          <div class="panel">
+            <div class="panel-title">RMS / Energy</div>
+            <div id="rmsRoot" class="scichart-host host-small"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Dominant Frequency</div>
+            <div id="dominantRoot" class="scichart-host host-small"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <div class="panel">
+          <div class="panel-title">Loaded File Metadata</div>
+          <div class="meta-grid">
+            <div><span>File</span><strong id="metaFile">--</strong></div>
+            <div><span>Sample Rate</span><strong id="metaSampleRate">--</strong></div>
+            <div><span>Channels</span><strong id="metaChannels">--</strong></div>
+            <div><span>Duration</span><strong id="metaDuration">--</strong></div>
+            <div><span>Samples</span><strong id="metaSamples">--</strong></div>
+            <div><span>Selected Channel</span><strong id="metaChannel">--</strong></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Cursor / View</div>
+          <div class="meta-grid">
+            <div><span>Cursor Time</span><strong id="metaTime">--</strong></div>
+            <div><span>Cursor Frequency</span><strong id="metaFreq">--</strong></div>
+            <div><span>Boxes</span><strong id="metaBoxes">0</strong></div>
+            <div><span>Color Map</span><strong id="metaColorMap">inferno</strong></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Annotation Editor</div>
+          <div class="form-grid">
+            <label>
+              Label
+              <select id="annoLabel">
+                <option>Unknown broadband anomaly</option>
+                <option>Container vessel</option>
+                <option>Tug maneuver</option>
+                <option>Fishing vessel</option>
+                <option>Propeller harmonic</option>
+                <option>Click train</option>
+              </select>
+            </label>
+
+            <label>
+              Confidence
+              <input id="annoConfidence" type="number" step="0.01" min="0" max="1" value="0.81" />
+            </label>
+
+            <label class="full">
+              Notes
+              <textarea id="annoNotes">Review this region against ship harmonic and anomaly signatures.</textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Annotation List</div>
+          <div id="annotationList" class="annotation-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Notes</div>
+          <div class="notes-box">
+            This batch switches the chart surfaces to SciChart. For plain HTML loading, SciChart supports CDN usage and loads wasm/data from CDN automatically in that mode. :contentReference[oaicite:2]{index=2}
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="spectrogram2.js"></script>
+</body>
+</html>
